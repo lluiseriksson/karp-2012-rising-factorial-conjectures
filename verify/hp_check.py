@@ -5,6 +5,7 @@
 """
 
 from fractions import Fraction
+import inspect
 import random
 import mpmath as mp
 
@@ -50,7 +51,10 @@ def check_counterexample_roots():
         poly = build_Q_exact_Q(n, g, alpha, beta, shift)
         coeffs_q = univ_to_desc_Q(poly)
         coeffs_mp = [mp_from_fraction(c) for c in coeffs_q]
-        roots = mp.polyroots(coeffs_mp, maxsteps=800, extraprec=60)
+        if "asc" in inspect.signature(mp.polyroots).parameters:
+            roots = mp.polyroots(list(reversed(coeffs_mp)), maxsteps=800, extraprec=60, asc=True)
+        else:
+            roots = mp.polyroots(coeffs_mp, maxsteps=800, extraprec=60)
         assert len(roots) == n - 2
         rhp_roots = [r for r in roots if r.real > mp.mpf("1e-4")]
         assert len(rhp_roots) >= 2, f"{label}: expected conjugate pair in RHP, got {len(rhp_roots)}"
