@@ -1,0 +1,21 @@
+import KarpRisingFactorial
+
+#print axioms KarpRisingFactorial.poch_succ_left
+#print axioms KarpRisingFactorial.poch_add
+#print axioms KarpRisingFactorial.poch_nonneg
+#print axioms KarpRisingFactorial.poch_telescoping
+#print axioms KarpRisingFactorial.poch_diff_nonneg
+#print axioms KarpRisingFactorial.log_concave_ratio_mono
+#print axioms KarpRisingFactorial.log_concave_pair_mono
+#print axioms KarpRisingFactorial.abel_summation_tail
+#print axioms KarpRisingFactorial.abel_nonneg_from_tail
+#print axioms KarpRisingFactorial.poch_reflection_odd
+#print axioms KarpRisingFactorial.forward_diff_second_alpha1_beta1
+#print axioms KarpRisingFactorial.quad_seq_strict_log_concave_interior
+#print axioms KarpRisingFactorial.quad_seq_strict_log_concave_boundary
+#print axioms KarpRisingFactorial.ramp_seq_strict_log_concave_interior
+#print axioms KarpRisingFactorial.ramp_seq_strict_log_concave_boundary
+#print axioms KarpRisingFactorial.forward_diff_modulus_strict
+#print axioms KarpRisingFactorial.phase_summand_pos_P2
+#print axioms KarpRisingFactorial.phase_summand_pos_Q11
+#print axioms KarpRisingFactorial.T52_exact_factorization

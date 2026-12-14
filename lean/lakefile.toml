@@ -1,0 +1,11 @@
+name = "karp_rising_factorial"
+version = "0.1.0"
+defaultTargets = ["KarpRisingFactorial", "AuditAxioms"]
+
+[[lean_lib]]
+name = "KarpRisingFactorial"
+moreLeanArgs = ["-DwarningAsError=true"]
+
+[[lean_lib]]
+name = "AuditAxioms"
+moreLeanArgs = ["-DwarningAsError=true"]

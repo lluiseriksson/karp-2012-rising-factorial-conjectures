@@ -1,0 +1,62 @@
+name: Verification CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  python-verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Python dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install python-flint mpmath pytest
+      - name: Run zero-float exact-Q and FLINT-Arb verifier
+        run: python verify/verify_zero_float.py
+      - name: Run 50-digit mpmath cross-check
+        run: python verify/hp_check.py
+      - name: Run adversarial pytest suite
+        run: pytest -W error -v
+
+  lean-verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan and Lean 4.36.0
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.36.0
+          echo "$HOME/.elan/bin" >> $GITHUB_PATH
+      - name: Build Lean 4.36.0 Init-only formalization and audit axioms
+        working-directory: lean
+        run: |
+          lake build KarpRisingFactorial
+          lake env lean AuditAxioms.lean > audit_out.txt
+          cat audit_out.txt
+          python3 - <<'PY'
+          import pathlib, re, sys
+          src = pathlib.Path("KarpRisingFactorial.lean").read_text(encoding="utf-8")
+          # Strip Lean block comments /- ... -/ and line comments -- ...
+          src_nc = re.sub(r"/-.*?-/", "", src, flags=re.S)
+          src_nc = re.sub(r"--[^\n]*", "", src_nc)
+          for forbidden in [r"\bsorry\b", r"\badmit\b", r"\bnative_decide\b", r"\baxiom\b"]:
+              if re.search(forbidden, src_nc):
+                  sys.exit(f"Forbidden token found in Lean code: {forbidden}")
+          out = pathlib.Path("audit_out.txt").read_text(encoding="utf-8")
+          allowed = {"propext", "Quot.sound"}
+          lines = [ln.strip() for ln in out.splitlines() if "depends on axioms:" in ln]
+          if len(lines) < 19:
+              sys.exit(f"Expected >= 19 audited theorems, found {len(lines)}")
+          for ln in lines:
+              inside = ln.split("[", 1)[1].rsplit("]", 1)[0]
+              axioms = {tok.strip() for tok in inside.split(",") if tok.strip()}
+              if not axioms.issubset(allowed):
+                  sys.exit(f"Disallowed axioms in line: {ln}")
+          print(f"AXIOM_AUDIT_PASS: {len(lines)} theorems strictly within {sorted(allowed)}")
+          PY
