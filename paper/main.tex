@@ -39,7 +39,7 @@
 \newcommand{\ImPart}{\operatorname{Im}}
 \newcommand{\Arg}{\operatorname{arg}}
 
-\title{\textbf{Resolution of Karp's 2012 Conjectures on Rising-Factorial Toeplitz Polynomials: Global Multivariate Positivity, Generalized Majorization, and Exact Stability Dichotomy}}
+\title{\textbf{Resolution of Karp's 2012 Conjectures on Rising-Factorial Toeplitz Polynomials: Global Multivariate Positivity, Generalized Majorization, Small-Degree Stability, and High-Degree Instability}}
 
 \author{Llu\'is Eriksson}
 \date{December 2026}
@@ -54,11 +54,11 @@ In 2011 and 2012, D.\ Karp introduced the family of rising-factorial Toeplitz po
   \Bigl[(x+\alpha)_k (x+\beta)_{n-k} - (x+\alpha+\beta)_k (x)_{n-k}\Bigr],
   \qquad \alpha,\beta > 0,
 \]
-associated with a log-concave sequence $\{f_k\}_{k=0}^{n}$, and conjectured that for all $n \ge 3$ and all $\alpha,\beta > 0$: (1) $Q_n^{\alpha,\beta}(x)$ has strictly positive Maclaurin coefficients at $x^j$ for $0 \le j \le n-2$ (Conjecture~1; AIM \emph{Stability and Hyperbolicity} Problem~3.1); (2) $Q_n^{\alpha,\beta}(x)$ is Hurwitz stable (Conjecture~2); and (3) the $r \times r$ Toeplitz polynomials $P_n^r(x)$ are Hurwitz stable for all $\PF_r$ sequences (Conjecture~5, whose $r=2$ case is $P_n^2(x) = Q_n^{1,1}(x-1)$ for log-concave $\PF_2$ sequences). While Karp proved the coefficient positivity of $Q_n^{1,1}(x-1)$ in 2012 and H.\ Zweiman proved in October 2026 that $P_n^2(x)$ has all real negative zeros for positive $\PF_\infty$ sequences, Conjectures~1 and~2 for general shifts $\alpha,\beta>0$ and log-concave sequences, as well as Conjecture~5 for $\PF_2$ sequences, remained open.
+associated with a non-negative log-concave sequence $\{f_k\}_{k=0}^{n}$ without internal zeros, and conjectured that for all $n \ge 3$ and all $\alpha,\beta > 0$: (1) $Q_n^{\alpha,\beta}(x)$ has strictly positive Maclaurin coefficients at $x^j$ for $0 \le j \le n-2$ whenever $f_k^2 > f_{k-1} f_{k+1}$ (Conjecture~1; AIM \emph{Stability and Hyperbolicity} Problem~3.1); (2) $Q_n^{\alpha,\beta}(x)$ is Hurwitz stable under the same hypotheses (Conjecture~2); and (3) the $r \times r$ Toeplitz polynomials $P_n^r(x)$ are Hurwitz stable for all $\PF_r$ sequences (Conjecture~5, where $P_n^2(x) = Q_n^{1,1}(x-1)$). While Karp proved the coefficient positivity of $Q_n^{1,1}(x-1)$ in 2012 and H.\ Zweiman proved in October 2026 that $P_n^2(x)$ has all real negative zeros for positive $\PF_\infty$ sequences, Conjectures~1 and~2 for general shifts $\alpha,\beta>0$ and log-concave sequences, as well as Conjecture~5 for $\PF_2$ sequences, remained open.
 
-We completely resolve Conjectures~1 and~2 and the $r=2$ case of Conjecture~5. First, we prove Conjecture~1 globally for every $n \ge 2$, every $\alpha,\beta > 0$, and every non-negative log-concave sequence without internal zeros, with an exact vanishing characterization. The proof combines Abel summation, a new exact Pochhammer-telescoping Schur-Ostrowski master identity showing that
+We completely resolve Conjectures~1 and~2 and the $r=2$ case of Conjecture~5. First, we prove Conjecture~1 globally for every $n \ge 2$, every $\alpha,\beta > 0$, and every non-negative log-concave sequence without internal zeros, with an exact vanishing characterization ($Q_n^{\alpha,\beta} \equiv 0$ if and only if $f_{\lfloor n/2 \rfloor} f_{\lceil n/2 \rceil} = 0$ or $f_k = c q^k$). The proof combines Abel summation, a new exact Pochhammer-telescoping Schur-Ostrowski master identity showing that
 $Q_{n,r}(A,B) := (\partial_B - \partial_A) H_{n,r}(A,B)/(A-B) \in \Z_{\ge 0}[A,B]$,
-and a closed-form symmetric moment integral. This yields two stronger theorems: every Abel basis polynomial $T_{n,r}(x,\alpha,\beta)$ lies in $\alpha\beta\,\Z_{\ge 0}[x,\alpha,\beta]$, and every Maclaurin coefficient of $H_{n,r}(x+\alpha,x+\beta)$ is strictly Schur-concave in $(\alpha,\beta)$, proving positivity under arbitrary majorization $(\alpha_1,\beta_1) \prec (\alpha_2,\beta_2)$. Second, we establish a sharp stability dichotomy for Conjecture~2 and Conjecture~5 ($r=2$): we prove that $Q_n^{\alpha,\beta}(x)$ is universally Hurwitz stable for all $n \in \{3,4,5,6,7\}$, all $\alpha,\beta > 0$, and all non-geometric log-concave sequences (aided by a universal real negative root $x = -(\alpha+\beta+n-1)/2$ for every odd $n$), and we definitively refute both conjectures at larger degrees. Using a closed-form two-Pochhammer strictly log-concave pencil, a forward-difference argument contraction bound, and a conformal crossing lemma, we prove that Conjecture~5 ($r=2$) fails for every $n \ge 15$, Conjecture~2 at $\alpha=\beta=1$ fails for every $n \ge 17$, Conjecture~2 fails already at $n=12$ for $(\alpha,\beta)=(1,100)$, and Conjecture~2 fails for every fixed $(\alpha,\beta) \in (0,\infty)^2$ at all integers $n \ge 40 + \lceil(\alpha+\beta)/4\rceil$. All finite certificates and phase thresholds are independently audited by zero-float exact rational arithmetic, FLINT-Arb ball arithmetic, 50-digit \texttt{mpmath} checks, and a pure \texttt{Init}-only Lean~4.36.0 formalization of the general-$n$ structural lemmas.
+and a closed-form symmetric moment integral. This yields two stronger theorems: every Abel basis polynomial $T_{n,r}(x,\alpha,\beta)$ lies in $\alpha\beta\,\Z_{\ge 0}[x,\alpha,\beta]$, and every Maclaurin coefficient of $H_{n,r}(x+\alpha,x+\beta)$ is strictly Schur-concave in $(\alpha,\beta)$, proving positivity under arbitrary majorization $(\alpha_1,\beta_1) \prec (\alpha_2,\beta_2)$. Second, we establish a stability-instability transition for Conjecture~2 and Conjecture~5 ($r=2$): we prove that $Q_n^{\alpha,\beta}(x)$ is universally Hurwitz stable for all $n \in \{3,4,5,6,7\}$, all $\alpha,\beta > 0$, and all non-negative log-concave sequences without internal zeros satisfying $Q_n^{\alpha,\beta} \not\equiv 0$ (aided by a universal real negative root $x = -(\alpha+\beta+n-1)/2$ for every odd $n$), and that $P_n^2(x)$ is likewise Hurwitz stable for all $n \in \{3,4,5,6,7\}$ and all strictly log-concave sequences; we then definitively refute both conjectures at larger degrees. Using a closed-form two-Pochhammer strictly log-concave pencil, a forward-difference argument contraction bound, and a conformal crossing lemma, we prove that Conjecture~5 ($r=2$) fails for every $n \ge 15$, Conjecture~2 at $\alpha=\beta=1$ fails for every $n \ge 17$, Conjecture~2 fails already at $n=12$ for $(\alpha,\beta)=(1,100)$, and Conjecture~2 fails for every fixed $(\alpha,\beta) \in (0,\infty)^2$ at all integers $n \ge 40 + \lceil(\alpha+\beta)/4\rceil$. All finite certificates and phase thresholds are independently audited by zero-float exact rational arithmetic, FLINT-Arb ball arithmetic, 50-digit \texttt{mpmath} checks, and a pure \texttt{Init}-only Lean~4.36.0 formalization of the core general-$n$ discrete algebraic lemmas.
 \end{abstract}
 
 \noindent\textbf{MSC 2020:} 26C10, 30C15, 05A20, 33C20, 15B05.\\
@@ -86,20 +86,20 @@ Karp and Sitnik~\cite[Theorem~1]{KS} showed that $Q_n^{\alpha,\beta}(x) \ge 0$ f
 \end{equation}
 where $P_n^2(x) = Q_n^{1,1}(x-1)$. Recall that a real polynomial is \emph{Hurwitz stable} if all of its complex zeros lie in the open left half-plane $\{z \in \C : \RePart(z) < 0\}$, and that a non-negative sequence $\{f_k\}_{k=0}^{n}$ belongs to the P\'olya frequency class $\PF_r$ ($1 \le r \le \infty$) if all minors of order at most $r$ of the infinite lower-triangular Toeplitz matrix $(f_{j-i})_{i,j \ge 0}$ (with $f_m = 0$ for $m < 0$ or $m > n$) are non-negative. In particular, $\PF_2$ consists precisely of non-negative log-concave sequences without internal zeros, while finite $\PF_\infty$ sequences are those whose generating polynomial $\sum_{k=0}^{n} f_k z^k$ has only real non-positive zeros~\cite{ASW,Karlin}.
 
-In~\cite[Theorem~1]{Karp12}, Karp proved that if $f_k^2 > f_{k-1} f_{k+1}$ for $1 \le k \le n-1$, then $P_n^2(x) = Q_n^{1,1}(x-1)$ has degree $n-2$ and strictly positive Maclaurin coefficients. For general shifts $\alpha,\beta > 0$ and for Hurwitz stability, Karp formulated the following conjectures~\cite[Conjectures~1, 2, 3, and~5]{Karp12} (the first two also appear as Problem~3.1 of the AIM \emph{Stability and Hyperbolicity} problem list~\cite{AIM}):
+In~\cite[Theorem~1]{Karp12}, Karp proved that if $\{f_k\}_{k=0}^{n}$ is non-negative without internal zeros and satisfies $f_k^2 > f_{k-1} f_{k+1}$ for $1 \le k \le n-1$ (forcing $f_k > 0$ for $1 \le k \le n-1$), then $P_n^2(x) = Q_n^{1,1}(x-1)$ has degree $n-2$ and strictly positive Maclaurin coefficients. Under the same standing positivity and strict log-concavity hypotheses, Karp formulated the following conjectures~\cite[Conjectures~1, 2, 3, and~5]{Karp12} (the first two also appear as Problem~3.1 of the AIM \emph{Stability and Hyperbolicity} problem list~\cite{AIM}):
 \begin{itemize}[leftmargin=2em]
-  \item \textbf{Karp Conjecture~1 (\cite[Conjecture~1]{Karp12}):} If $f_k^2 > f_{k-1} f_{k+1}$ for $1 \le k \le n-1$ and $n \ge 3$, then for every $\alpha,\beta > 0$, $Q_n^{\alpha,\beta}(x)$ has strictly positive coefficients at $x^j$ for $j = 0,1,\dots,n-2$.
+  \item \textbf{Karp Conjecture~1 (\cite[Conjecture~1]{Karp12}):} If $\{f_k\}_{k=0}^{n}$ is non-negative without internal zeros and $f_k^2 > f_{k-1} f_{k+1}$ for $1 \le k \le n-1$, $n \ge 3$, then for every $\alpha,\beta > 0$, $Q_n^{\alpha,\beta}(x)$ has strictly positive coefficients at $x^j$ for $j = 0,1,\dots,n-2$.
   \item \textbf{Karp Conjecture~2 (\cite[Conjecture~2]{Karp12}):} Under the same hypotheses, $Q_n^{\alpha,\beta}(x)$ is Hurwitz stable for every $\alpha,\beta > 0$.
   \item \textbf{Karp Conjecture~3 (\cite[Conjecture~3]{Karp12}):} If $\{f_k\}_{k=0}^{n} \in \PF_\infty$ and $n \ge 3$, then all zeros of $P_n^2(x) = Q_n^{1,1}(x-1)$ are real and negative.
   \item \textbf{Karp Conjecture~5 (\cite[Conjecture~5]{Karp12}):} If $\{f_k\}_{k=0}^{n} \in \PF_r$ ($r \ge 2$), then $P_n^r(x)$ is Hurwitz stable.
 \end{itemize}
 In October 2026, Zweiman~\cite{Zweiman26} proved Conjecture~3 for positive $\PF_\infty$ sequences, establishing that all zeros of $P_n^2(x)$ are real and lie in $[-\frac{n-1}{2}, 0)$ (so $Q_n^{1,1}(x) = P_n^2(x+1)$ is Hurwitz stable for $\PF_\infty$ sequences). As explicitly noted in~\cite[Section~5]{Zweiman26}, Conjectures~1 and~2 for log-concave sequences and general shifts $\alpha,\beta > 0$, as well as Conjecture~5 for $\PF_2$ sequences (and for $r \ge 3$), remained completely open.
 
-The purpose of this paper is to resolve Conjectures~1 and~2 in full generality across all degrees $n \ge 2$ and all shifts $\alpha,\beta > 0$, and to refute the $r=2$ case of Conjecture~5 for $\PF_2$ sequences. Our findings reveal a striking contrast: whereas the coefficient positivity of Conjecture~1 holds globally and in fact reflects a deeper multivariate Schur-concavity law in $(\alpha,\beta)$, Hurwitz stability holds universally up to $n = 7$ and then breaks down systematically at higher degrees, even for $\alpha = \beta = 1$.
+The purpose of this paper is to resolve Conjectures~1 and~2 and the $r=2$ case of Conjecture~5. Our findings reveal a striking contrast: whereas the coefficient positivity of Conjecture~1 holds globally and reflects a deeper multivariate Schur-concavity law in $(\alpha,\beta)$, Hurwitz stability holds universally up to $n = 7$ (for both $Q_n^{\alpha,\beta}$ and $P_n^2$) and then fails at sufficiently high degrees for every fixed parameter pair $(\alpha,\beta) \in (0,\infty)^2$, including $\alpha = \beta = 1$.
 
 \subsection{Statement of Main Theorems}
 
-For integers $n \ge 2$ and $1 \le r \le \lfloor n/2 \rfloor$, define the symmetric bivariate truncated Chu-Vandermonde polynomial
+For integers $n \ge 2$ and $0 \le r \le \lfloor n/2 \rfloor$, define the symmetric bivariate truncated Chu-Vandermonde polynomial
 \begin{equation}\label{eq:Hnr-def}
   H_{n,r}(A,B) := \sum_{k=r}^{n-r} \binom{n}{k} (A)_k (B)_{n-k}
 \end{equation}
@@ -107,6 +107,7 @@ and the corresponding Abel-summation basis polynomial
 \begin{equation}\label{eq:Tnr-def}
   T_{n,r}(x,\alpha,\beta) := H_{n,r}(x+\alpha, x+\beta) - H_{n,r}(x+\alpha+\beta, x).
 \end{equation}
+Notice that $H_{n,0}(A,B) = (A+B)_n$ by Chu-Vandermonde, so $T_{n,0}(x,\alpha,\beta) \equiv 0$.
 Recall that for $(\alpha_1,\beta_1), (\alpha_2,\beta_2) \in \R_{\ge 0}^2$ with $\alpha_1 + \beta_1 = \alpha_2 + \beta_2$, we write $(\alpha_1,\beta_1) \prec (\alpha_2,\beta_2)$ (weakly or strictly) when $|\alpha_1 - \beta_1| \le |\alpha_2 - \beta_2|$ (strictly when $|\alpha_1 - \beta_1| < |\alpha_2 - \beta_2|$).
 
 \begin{theorem}[Global Resolution of Karp's Conjecture~1, Multivariate Positivity, and Generalized Majorization]\label{thm:conj1}
@@ -128,7 +129,7 @@ Let $n \ge 2$ and let $\{f_k\}_{k=0}^{n}$ be a non-negative log-concave sequence
     \sum_{k=0}^{n} \binom{n}{k} f_k f_{n-k}
     \Bigl[(x+\alpha_1)_k(x+\beta_1)_{n-k} - (x+\alpha_2)_k(x+\beta_2)_{n-k}\Bigr]
   \]
-  has strictly positive Maclaurin coefficients at $x^j$ for every $0 \le j \le n-2$ whenever $Q_n^{\alpha,\beta} \not\equiv 0$.
+  has strictly positive Maclaurin coefficients at $x^j$ for every $0 \le j \le n-2$ unless $f_{\lfloor n/2 \rfloor} f_{\lceil n/2 \rceil} = 0$ or $f_k = c\,q^k$ ($0 \le k \le n$) for some $c,q > 0$ (equivalently, unless all $d_r = 0$).
 \end{enumerate}
 \end{theorem}
 
@@ -141,10 +142,11 @@ Let $\alpha,\beta > 0$.
 \begin{enumerate}[label=(\alph*),leftmargin=2.2em]
   \item For every odd integer $n \ge 3$ and every sequence $\{f_k\}_{k=0}^{n}$ whatsoever, $x_0 = -\frac{\alpha+\beta+n-1}{2}$ is an exact real negative zero of $Q_n^{\alpha,\beta}(x)$.
   \item For every $n \in \{3,4,5,6,7\}$, every $\alpha,\beta > 0$, and every non-negative log-concave sequence $\{f_k\}_{k=0}^{n}$ without internal zeros such that $Q_n^{\alpha,\beta} \not\equiv 0$, the polynomial $Q_n^{\alpha,\beta}(x)$ is Hurwitz stable.
+  \item For every $n \in \{3,4,5,6,7\}$ and every non-negative log-concave sequence $\{f_k\}_{k=0}^{n}$ without internal zeros satisfying $f_1 f_{n-1} > f_0 f_n$ (in particular every strictly log-concave sequence), the shifted polynomial $P_n^2(x) = Q_n^{1,1}(x-1)$ is Hurwitz stable.
 \end{enumerate}
 \end{theorem}
 
-Beyond $n = 7$, however, Hurwitz stability fails universally across all parameter regimes.
+At higher degrees, however, Hurwitz stability breaks down for every fixed parameter pair $(\alpha,\beta) \in (0,\infty)^2$.
 
 \begin{theorem}[Definitive Refutation of Karp's Conjecture~2]\label{thm:refute-conj2}
 Karp's Conjecture~2 is false, both for general shifts $(\alpha,\beta) \in (0,\infty)^2$ and at the canonical symmetric point $\alpha = \beta = 1$. Specifically:
@@ -178,6 +180,7 @@ Conjecture~1 (Maclaurin pos.) & All $n \ge 2$, $\alpha,\beta > 0$ & \textbf{Prov
 Multivariate $T_{n,r} \in \alpha\beta\Z_{\ge 0}$ & All $n \ge 2$, $1 \le r \le \lfloor n/2 \rfloor$ & \textbf{Proved} & Theorem~\ref{thm:master} + Lemma~\ref{lem:moment} \\
 Generalized Majorization & $(\alpha_1,\beta_1) \prec (\alpha_2,\beta_2)$ & \textbf{Proved} & Line integral of $Q_{n,r} \ge 0$ \\
 Conjecture~2 (Hurwitz) & $n \in \{3,4,5,6,7\}$, $\alpha,\beta > 0$ & \textbf{Proved} & Exact factor + quartic $\Delta_3 > 0$ \\
+Conjecture~5 ($r=2$, $P_n^2$) & $n \in \{3,4,5,6,7\}$, strict LC & \textbf{Proved} & Exact factor + quartic $\Delta_3 > 0$ \\
 Conjecture~2 (Hurwitz) & $n = 12$, $(\alpha,\beta) = (1,100)$ & \textbf{Refuted} & Linear ramp $\lambda = 1/10$ \\
 Conjecture~2 (Hurwitz) & All $n \ge 17$, $\alpha = \beta = 1$ & \textbf{Refuted} & Ramp ($17$) + 2-Poch ($\ge 18$) \\
 Conjecture~2 (Hurwitz) & All $\alpha,\beta > 0$, $n \ge 40 + \lceil\frac{\alpha+\beta}{4}\rceil$ & \textbf{Refuted} & Explicit $\Phi_n^{(\alpha,\beta)} > \pi$ bound \\
@@ -327,7 +330,7 @@ In particular, $S_{u,v}(\alpha,\beta) \in \alpha\beta\,\Q_{\ge 0}[\alpha,\beta]$
 \end{lemma}
 
 \begin{proof}
-For integers $a,b \ge 0$, define $J(a,b) := \int_{0}^{\beta} (\alpha+\beta-t)^a t^b\,dt$. Integrating by parts with $du = -a(\alpha+\beta-t)^{a-1}\,dt$ and $v = \frac{t^{b+1}}{b+1}$ yields $J(a,b) = \frac{1}{b+1}\alpha^a \beta^{b+1} + \frac{a}{b+1} J(a-1,b+1)$ for $a \ge 1$, while $J(0,b) = \frac{\beta^{b+1}}{b+1}$. Inducting on $a$ gives the exact expansion
+For integers $a,b \ge 0$, define $J(a,b) := \int_{0}^{\beta} (\alpha+\beta-t)^a t^b\,dt$. Integrating by parts with $U = (\alpha+\beta-t)^a$ and $dV = t^b\,dt$ yields $J(a,b) = \frac{1}{b+1}\alpha^a \beta^{b+1} + \frac{a}{b+1} J(a-1,b+1)$ for $a \ge 1$, while $J(0,b) = \frac{\beta^{b+1}}{b+1}$. Inducting on $a$ gives the exact expansion
 \[
   J(a,b) = \frac{a!\,b!}{(a+b+1)!} \sum_{q=b+1}^{a+b+1} \binom{a+b+1}{q} \alpha^{a+b+1-q}\beta^q.
 \]
@@ -406,14 +409,22 @@ For part~(a), let $n \ge 3$ be odd and set $x_0 := -\frac{\alpha+\beta+n-1}{2}$.
 For part~(b), let $d_r := f_r f_{n-r} - f_{r-1} f_{n-r+1} \ge 0$ ($1 \le r \le \lfloor n/2 \rfloor$), not all zero since $Q_n^{\alpha,\beta} \not\equiv 0$, so $Q_n^{\alpha,\beta}(x) = \sum_{r=1}^{\lfloor n/2 \rfloor} d_r T_{n,r}(x,\alpha,\beta)$ has degree $n - 2$ and strictly positive coefficients by Theorem~\ref{thm:conj1}.
 \begin{itemize}[leftmargin=2em]
   \item \textbf{Cases $n = 3$ and $n = 4$:} Every real polynomial of degree $1$ or $2$ with strictly positive coefficients is automatically Hurwitz stable.
-  \item \textbf{Case $n = 5$:} Direct expansion (verified in Lean~4 and exact-$\Q$ arithmetic) yields
+  \item \textbf{Case $n = 5$:} Direct expansion (verified in exact-$\Q$ arithmetic for both $T_{5,1}$ and $T_{5,2}$, and in Lean~4 for $T_{5,2}$) yields
   \begin{align*}
     T_{5,1}(x,\alpha,\beta) &= 5\alpha\beta(2x+\alpha+\beta+4)\Bigl(2x^2 + 2(\alpha+\beta+4)x + \alpha^2+\alpha\beta+\beta^2+4\alpha+4\beta+5\Bigr), \\
     T_{5,2}(x,\alpha,\beta) &= 10\alpha\beta(2x+\alpha+\beta+4)\Bigl(2x^2 + 2(\alpha+\beta+1)x + \alpha\beta+\alpha+\beta+1\Bigr).
   \end{align*}
   Hence $Q_5^{\alpha,\beta}(x) = 5\alpha\beta(2x+\alpha+\beta+4)\,R_2(x)$, where the quadratic factor $R_2(x)$ has strictly positive coefficients for all $d_1,d_2 \ge 0$ (not both zero) and all $\alpha,\beta > 0$. Its linear root $-\frac{\alpha+\beta+4}{2} < 0$ and both quadratic roots lie in $\{\RePart(z) < 0\}$.
-  \item \textbf{Case $n = 6$:} Here $Q_6^{\alpha,\beta}(x)/(\alpha\beta) = \sum_{j=0}^{4} c_j x^j$ is a quartic with $c_j > 0$ for $0 \le j \le 4$. By the Routh-Hurwitz criterion~\cite[Chapter~XV]{Gantmacher}, a positive-coefficient quartic is Hurwitz stable if and only if its third Hurwitz determinant satisfies $\Delta_3 := c_3 c_2 c_1 - c_4 c_1^2 - c_3^2 c_0 > 0$. Expanding $\Delta_3$ in exact integer arithmetic as a polynomial in the five variables $(d_1,d_2,d_3,\alpha,\beta)$ produces $278$ monomials, every single one of which has a strictly positive integer coefficient, with exact minimum coefficient $59\,400$ (Check~4 of \texttt{verify/verify\_zero\_float.py}). Since $d_1,d_2,d_3 \ge 0$ are not all zero and $\alpha,\beta > 0$, $\Delta_3 > 0$ unconditionally, and $Q_6^{\alpha,\beta}(x)$ is Hurwitz stable.
-  \item \textbf{Case $n = 7$:} By part~(a), $2x + \alpha + \beta + 6$ divides $T_{7,r}(x,\alpha,\beta)$ for each $r \in \{1,2,3\}$. Setting $\widetilde{T}_{7,r}(x,\alpha,\beta) := T_{7,r}(x,\alpha,\beta)/(\alpha\beta(2x+\alpha+\beta+6))$, we obtain $Q_7^{\alpha,\beta}(x) = \alpha\beta(2x+\alpha+\beta+6)\,\widetilde{Q}_7(x)$ where $\widetilde{Q}_7(x) = \sum_{r=1}^{3} d_r \widetilde{T}_{7,r}(x,\alpha,\beta)$ is a quartic with strictly positive coefficients. Expanding its quartic Routh-Hurwitz determinant $\Delta_3(\widetilde{Q}_7)$ in exact integer arithmetic in $(d_1,d_2,d_3,\alpha,\beta)$ produces $278$ monomials, every single one with a strictly positive integer coefficient and exact minimum coefficient $28\,812$ (Check~4 of \texttt{verify/verify\_zero\_float.py}). Thus $\widetilde{Q}_7(x)$ and hence $Q_7^{\alpha,\beta}(x)$ are Hurwitz stable. \qedhere
+  \item \textbf{Case $n = 6$:} Here $Q_6^{\alpha,\beta}(x)/(\alpha\beta) = \sum_{j=0}^{4} c_j x^j$ is a quartic with $c_j > 0$ for $0 \le j \le 4$ by Theorem~\ref{thm:conj1}. By the Routh-Hurwitz / Li\'enard-Chipart criterion~\cite[Chapter~XV]{Gantmacher}, a positive-coefficient quartic is Hurwitz stable if and only if its third Hurwitz determinant satisfies $\Delta_3 := c_3 c_2 c_1 - c_4 c_1^2 - c_3^2 c_0 > 0$. Expanding $\Delta_3$ in exact integer arithmetic as a polynomial in $(d_1,d_2,d_3,\alpha,\beta)$ produces $278$ monomials, all with strictly positive integer coefficients (minimum coefficient $59\,400$), and each pure cubic block $[d_r^3]\Delta_3$ ($r = 1,2,3$) is a non-zero positive polynomial in $(\alpha,\beta)$ (having $28$, $28$, and $26$ terms with minimum coefficients $59\,400$, $567\,000$, and $432\,000$, respectively; Check~4 of \texttt{verify\_zero\_float.py}). Since $d \in \R_{\ge 0}^3 \setminus \{0\}$ and $\alpha,\beta > 0$, at least one $d_r^3$ block is strictly positive while every other monomial is non-negative, so $\Delta_3 > 0$ unconditionally and $Q_6^{\alpha,\beta}(x)$ is Hurwitz stable.
+  \item \textbf{Case $n = 7$:} By part~(a), $2x + \alpha + \beta + 6$ divides $T_{7,r}(x,\alpha,\beta)$ for each $r \in \{1,2,3\}$. Setting $\widetilde{T}_{7,r}(x,\alpha,\beta) := T_{7,r}(x,\alpha,\beta)/(\alpha\beta(2x+\alpha+\beta+6))$, Check~4 of \texttt{verify\_zero\_float.py} explicitly certifies in exact integer arithmetic that each $\widetilde{T}_{7,r}(x,\alpha,\beta)$ lies in $\Z_{\ge 0}[x,\alpha,\beta]$ with strictly positive coefficients at all five $x$-degrees $0,1,2,3,4$ ($35$, $33$, and $27$ monomials with minimum coefficients $7$, $14$, and $35$, respectively). Hence $\widetilde{Q}_7(x) := \sum_{r=1}^{3} d_r \widetilde{T}_{7,r}(x,\alpha,\beta)$ is a quartic with strictly positive coefficients for every $d \in \R_{\ge 0}^3 \setminus \{0\}$ and $\alpha,\beta > 0$. Expanding $\Delta_3(\widetilde{Q}_7)$ in exact integer arithmetic produces $278$ strictly positive monomials (minimum coefficient $28\,812$), with all three pure cubic blocks $[d_r^3]\Delta_3$ non-zero and positive ($28$, $28$, and $26$ terms with minimum coefficients $28\,812$, $740\,880$, and $2\,315\,250$; Check~4). Thus $\Delta_3(\widetilde{Q}_7) > 0$ unconditionally, and both $\widetilde{Q}_7(x)$ and $Q_7^{\alpha,\beta}(x) = \alpha\beta(2x+\alpha+\beta+6)\widetilde{Q}_7(x)$ are Hurwitz stable.
+\end{itemize}
+
+For part~(c), let $P_n^2(x) = Q_n^{1,1}(x-1) = \sum_{r=1}^{\lfloor n/2 \rfloor} d_r T_{n,r}(x-1,1,1)$ with $d_1 = f_1 f_{n-1} - f_0 f_n > 0$ and $d_r \ge 0$ for $r \ge 2$. By Karp's theorem~\cite[Theorem~1]{Karp12} (and directly from the explicit expansions below), $P_n^2(x)$ has degree $n-2$ and strictly positive coefficients whenever $d_1 > 0$.
+\begin{itemize}[leftmargin=2em]
+  \item \textbf{Cases $n = 3, 4$:} Degree $1$ and $2$ polynomials with positive coefficients are automatically Hurwitz stable.
+  \item \textbf{Case $n = 5$:} Substituting $x \mapsto x - 1$, $\alpha = \beta = 1$ in the $n = 5$ factorization gives $P_5^2(x) = 5(2x+4)[d_1(2x^2+8x+6) + 2d_2(2x^2+2x)]$; since $d_1 > 0$ and $d_2 \ge 0$, the quadratic factor has strictly positive coefficients, so all three roots have negative real part.
+  \item \textbf{Case $n = 6$:} Exact evaluation gives $P_6^2(x) = d_1(30x^4+300x^3+1050x^2+1500x+720) + d_2(90x^4+540x^3+990x^2+540x) + d_3(60x^4+240x^3+300x^2+120x)$, whose five coefficients are strictly positive whenever $d_1 > 0$ and $d_2,d_3 \ge 0$. Its quartic Routh-Hurwitz determinant $\Delta_3(P_6^2)$ is a $10$-term homogeneous cubic in $(d_1,d_2,d_3)$ with all strictly positive integer coefficients (minimum $7\,776\,000$, and $[d_1^3]\Delta_3(P_6^2) = 340\,200\,000$; Check~4). Hence $\Delta_3(P_6^2) > 0$ and $P_6^2(x)$ is Hurwitz stable.
+  \item \textbf{Case $n = 7$:} By part~(a), $2x + 6$ divides $P_7^2(x) = Q_7^{1,1}(x-1)$, leaving the quartic quotient $\widetilde{P}_7^2(x) = d_1(21x^4+252x^3+1029x^2+1638x+840) + d_2(84x^4+588x^3+1176x^2+672x) + d_3(105x^4+420x^3+525x^2+210x)$, which has strictly positive coefficients for $d_1 > 0$, $d_2,d_3 \ge 0$. Its determinant $\Delta_3(\widetilde{P}_7^2)$ is a $10$-term homogeneous cubic in $(d_1,d_2,d_3)$ with all strictly positive integer coefficients (minimum $41\,674\,500$, and $[d_1^3]\Delta_3(\widetilde{P}_7^2) = 315\,059\,220$; Check~4). Hence $\Delta_3(\widetilde{P}_7^2) > 0$, and $P_7^2(x) = (2x+6)\widetilde{P}_7^2(x)$ is Hurwitz stable. \qedhere
 \end{itemize}
 \end{proof}
 
@@ -512,11 +523,11 @@ Now apply~(i) twice to $P_n(z) := (z)_n$, whose zeros $\{0,-1,\dots,-(n-1)\}$ sa
   \left(1 - \frac{P_n(iy+\beta)}{P_n(iy+\alpha+\beta)}\right)
   \left(1 - \frac{(\Delta_\alpha P_n)(iy)}{(\Delta_\alpha P_n)(iy+\beta)}\right).
 \]
-By~(ii) applied to $z \mapsto P_n(z+\beta)$ (zeros in $\{\RePart \le -\beta\}$) with shift $\alpha$, we have $|P_n(iy+\beta)/P_n(iy+\alpha+\beta)| < 1$ for all $y \ge 0$. By~(ii) applied to $\Delta_\alpha P_n$ (zeros in $\{\RePart \le -\alpha/2\}$) with shift $\beta$, we have $|(\Delta_\alpha P_n)(iy)/(\Delta_\alpha P_n)(iy+\beta)| < 1$ for all $y \ge 0$. Hence both bracketed factors lie strictly in the open disk $\{w \in \C : |w - 1| < 1\} \subset \{\RePart(w) > 0\}$ for all $y \ge 0$. At $y = 0$, all three factors are strictly positive real numbers: $P_n(\alpha+\beta) = (\alpha+\beta)_n > 0$, $1 - (\beta)_n/(\alpha+\beta)_n > 0$, and $1 - (\alpha)_n/((\alpha+\beta)_n - (\beta)_n) = T_{n,1}(0,\alpha,\beta)/((\alpha+\beta)_n - (\beta)_n) > 0$ by Theorem~\ref{thm:conj1}. Therefore the continuous argument of each bracketed factor, starting at $0$ when $y = 0$, remains strictly inside $(-\pi/2, \pi/2)$ for all $y \ge 0$. Summing arguments yields~\eqref{eq:T1-arg-bound}.
+By~(ii) applied to $z \mapsto P_n(z+\beta)$ (zeros in $\{\RePart \le -\beta\}$) with shift $\alpha$, we have $|P_n(iy+\beta)/P_n(iy+\alpha+\beta)| < 1$ for all $y \ge 0$. By~(ii) applied to $\Delta_\alpha P_n$ (zeros in $\{\RePart \le -\alpha/2\}$) with shift $\beta$, we have $|(\Delta_\alpha P_n)(iy)/(\Delta_\alpha P_n)(iy+\beta)| < 1$ for all $y \ge 0$. Hence both bracketed factors lie strictly in the open disk $\{w \in \C : |w - 1| < 1\} \subset \{\RePart(w) > 0\}$ for all $y \ge 0$. At $y = 0$, every factor is real and the ratios have modulus strictly less than $1$, so all three factors are strictly positive real numbers. Therefore the continuous argument of each bracketed factor, starting at $0$ when $y = 0$, remains strictly inside $(-\pi/2, \pi/2)$ for all $y \ge 0$. Summing arguments yields~\eqref{eq:T1-arg-bound}.
 \end{proof}
 
 \begin{lemma}[Conformal Crossing Lemma]\label{lem:crossing}
-Let $A, B \in \R[z]$ be polynomials of degree $d \ge 1$ such that $A(iy) \neq 0$ and $B(iy) \neq 0$ for all $y \ge 0$, and $A(0)B(0) > 0$. Let $\Phi : [0,\infty) \to \R$ be the unique continuous argument of $B(iy)/A(iy)$ normalized by $\Phi(0) = 0$. If there exists $y_1 > 0$ such that $\Phi(y_1) > \pi$, then there exists a non-empty open interval $(\lambda_a, \lambda_b) \subset (0,\infty)$ such that for every $\lambda \in (\lambda_a, \lambda_b)$, the polynomial $A(z) + \lambda B(z)$ has a root in the open right half-plane $\{\RePart(z) > 0\}$.
+Let $A, B \in \R[z]$ be non-constant polynomials such that $A(iy) \neq 0$ and $B(iy) \neq 0$ for all $y \ge 0$, and $A(0)B(0) > 0$. Let $\Phi : [0,\infty) \to \R$ be the unique continuous argument of $B(iy)/A(iy)$ normalized by $\Phi(0) = 0$. If there exists $y_1 > 0$ such that $\Phi(y_1) > \pi$, then there exists a non-empty open interval $(\lambda_a, \lambda_b) \subset (0,\infty)$ such that for every $\lambda \in (\lambda_a, \lambda_b)$, the polynomial $A(z) + \lambda B(z)$ has a root in the open right half-plane $\{\RePart(z) > 0\}$.
 \end{lemma}
 
 \begin{proof}
@@ -551,7 +562,7 @@ In every case, $A(z(\lambda)) + \lambda B(z(\lambda)) = B(z(\lambda))(\lambda - 
 \subsection{Proofs of Theorems~\texorpdfstring{\ref{thm:refute-conj2}}{1.3} and~\texorpdfstring{\ref{thm:refute-conj5}}{1.4}}
 
 \begin{proof}[Proof of Theorem~\ref{thm:refute-conj5}]
-For $n = 15$, take the strictly log-concave linear-ramp sequence~\eqref{eq:ramp-seq} with $\lambda = 1/50$. Because $f_k = f_{15-k}$ and $g_k = f_k^2 \in \Q_{>0}$, the polynomial $P_{15}^2(x) = Q_{15}^{1,1}(x-1)$ lies in $\Q[x]$ of degree $13$ with strictly positive coefficients. Constructing its exact Routh array over $\Q$ (Certificate~4C of \texttt{verify/verify\_zero\_float.py}) produces a strictly negative entry in row~$9$ of the first column, which by the Routh-Hurwitz theorem certifies a root in $\{\RePart(z) > 0\}$. (Independently, 50-digit \texttt{mpmath} locates the unstable conjugate pair at $x \approx +0.1744238308 \pm 4.7933679637\,i$ with relative residual $< 10^{-40}$.)
+For $n = 15$, take the strictly log-concave linear-ramp sequence~\eqref{eq:ramp-seq} with $\lambda = 1/50$. Because $f_k = f_{15-k}$ and $g_k = f_k^2 \in \Q_{>0}$, the polynomial $P_{15}^2(x) = Q_{15}^{1,1}(x-1)$ lies in $\Q[x]$ of degree $13$ with strictly positive coefficients. Constructing its exact Routh array over $\Q$ (Certificate~4C of \texttt{verify\_zero\_float.py}) confirms full regularity (every first-column pivot is non-zero, and all entries prior to row~$9$ are strictly positive) and produces a strictly negative entry in row~$9$, which by the Routh-Hurwitz theorem certifies a non-real conjugate pair of roots in $\{\RePart(z) > 0\}$. (Independently, 50-digit \texttt{mpmath} locates the unstable conjugate pair at $x \approx +0.1744238308 \pm 4.7933679637\,i$ with relative residual $< 10^{-40}$.)
 
 Now let $n \ge 16$, and consider the two-Pochhammer sequence~\eqref{eq:quad-seq}. By~\eqref{eq:P2-pencil}, $P_n^2(x)$ is a positive multiple of $A_n(x) + \tilde{\lambda} B_n(x)$ where $A_n(x) := (x+1)_{n-2}$, $B_n(x) := (2x+2)_{n-2}$, and $\tilde{\lambda} := \frac{4}{3}\lambda > 0$. Both $A_n$ and $B_n$ have all real negative roots, so $A_n(iy), B_n(iy) \neq 0$ for all $y \ge 0$ and $A_n(0) B_n(0) > 0$. The continuous argument of $B_n(iy)/A_n(iy)$ is
 \begin{equation}\label{eq:Phi0}
@@ -559,25 +570,25 @@ Now let $n \ge 16$, and consider the two-Pochhammer sequence~\eqref{eq:quad-seq}
   := \sum_{j=0}^{n-3} \left[\arctan\!\left(\frac{2y}{j+2}\right) - \arctan\!\left(\frac{y}{j+1}\right)\right]
   = \sum_{j=1}^{n-3} \arctan\!\left(\frac{y j}{(j+1)(j+2) + 2y^2}\right).
 \end{equation}
-The $j = 0$ term vanishes identically, and every summand for $j \ge 1$ is strictly positive for all $y > 0$. Therefore $\Phi_n^{(0)}(y)$ is strictly increasing in $n$ for every fixed $y > 0$. Evaluating at $y = 6$ for $n = 16$ via FLINT-Arb ball arithmetic at 60-digit working precision (Check~6 of \texttt{verify/verify\_zero\_float.py}) certifies
+The $j = 0$ term vanishes identically, and every summand for $j \ge 1$ is strictly positive for all $y > 0$. Therefore $\Phi_n^{(0)}(y)$ is strictly increasing in $n$ for every fixed $y > 0$. Evaluating at $y = 6$ for $n = 16$ via FLINT-Arb ball arithmetic at 60-digit working precision (Check~6 of \texttt{verify\_zero\_float.py}) certifies
 \[
-  \Phi_{16}^{(0)}(6) - \pi \in [0.00703968568222 \pm 3.85 \times 10^{-17}] > 0.
+  \Phi_{16}^{(0)}(6) - \pi \in [0.00703968568222004 \pm 1.70 \times 10^{-18}] > 0.
 \]
-Hence $\Phi_n^{(0)}(6) \ge \Phi_{16}^{(0)}(6) > \pi$ for every $n \ge 16$. Applying Lemma~\ref{lem:crossing} yields an open interval of $\tilde{\lambda} > 0$ (and hence $\lambda = \frac{3}{4}\tilde{\lambda} > 0$) for which $P_n^2(x)$ has a conjugate pair of roots in $\{\RePart(z) > 0\}$. At $n = 16$, Certificate~4D confirms explicitly that $\lambda = 1/600$ lies inside this unstable interval, with Routh row~$11$ strictly negative and unstable root $x \approx +0.0054916272 \pm 5.7320423593\,i$.
+Hence $\Phi_n^{(0)}(6) \ge \Phi_{16}^{(0)}(6) > \pi$ for every $n \ge 16$. Applying Lemma~\ref{lem:crossing} yields an open interval of $\tilde{\lambda} > 0$ (and hence $\lambda = \frac{3}{4}\tilde{\lambda} > 0$) for which $P_n^2(x)$ has a conjugate pair of roots in $\{\RePart(z) > 0\}$. At $n = 16$, Certificate~4D confirms explicitly that $\lambda = 1/600$ lies inside this unstable interval, with a regular exact Routh array whose first negative entry is in row~$11$ and unstable root $x \approx +0.0054916272 \pm 5.7320423593\,i$.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:refute-conj2}]
-Part~(a) is certified directly by Certificate~4A in \texttt{verify\_zero\_float.py}: for $n = 12$, $(\alpha,\beta) = (1,100)$, and the strictly log-concave linear-ramp sequence~\eqref{eq:ramp-seq} with $\lambda = 1/10$, the exact rational Routh array of $Q_{12}^{1,100}(x)$ has a strictly negative entry in row~$9$, certifying roots in $\{\RePart(z) > 0\}$ (located at $x \approx +0.5139105099 \pm 38.0181364745\,i$).
+Part~(a) is certified directly by Certificate~4A in \texttt{verify\_zero\_float.py}: for $n = 12$, $(\alpha,\beta) = (1,100)$, and the strictly log-concave linear-ramp sequence~\eqref{eq:ramp-seq} with $\lambda = 1/10$, the exact rational Routh array of $Q_{12}^{1,100}(x)$ is regular (all pivots non-zero) and has a strictly negative entry in row~$9$, certifying a conjugate pair of roots in $\{\RePart(z) > 0\}$ (located at $x \approx +0.5139105099 \pm 38.0181364745\,i$).
 
-For part~(b), at $n = 17$ and $\alpha = \beta = 1$, the strictly log-concave linear-ramp sequence~\eqref{eq:ramp-seq} with $\lambda = 1/100$ is certified by Certificate~4E (Routh row~$12$ strictly negative; unstable roots at $x \approx +0.1228924019 \pm 5.3486936379\,i$). For every $n \ge 18$, by~\eqref{eq:Q11-pencil}, the two-Pochhammer sequence~\eqref{eq:quad-seq} produces a positive multiple of $(x+2)_{n-2} + \frac{4}{3}\lambda (2x+4)_{n-2}$. The corresponding continuous phase difference is
+For part~(b), at $n = 17$ and $\alpha = \beta = 1$, the strictly log-concave linear-ramp sequence~\eqref{eq:ramp-seq} with $\lambda = 1/100$ is certified by Certificate~4E (regular exact Routh array, row~$12$ strictly negative; unstable roots at $x \approx +0.1228924019 \pm 5.3486936379\,i$). For every $n \ge 18$, by~\eqref{eq:Q11-pencil}, the two-Pochhammer sequence~\eqref{eq:quad-seq} produces a positive multiple of $(x+2)_{n-2} + \frac{4}{3}\lambda (2x+4)_{n-2}$. The corresponding continuous phase difference is
 \begin{equation}\label{eq:Phi1}
   \Phi_n^{(1)}(y)
   := \sum_{j=0}^{n-3} \left[\arctan\!\left(\frac{2y}{j+4}\right) - \arctan\!\left(\frac{y}{j+2}\right)\right]
   = \sum_{j=1}^{n-3} \arctan\!\left(\frac{y j}{(j+2)(j+4) + 2y^2}\right).
 \end{equation}
-Again the $j = 0$ term vanishes identically and every summand for $j \ge 1$ is strictly positive for $y > 0$, so $\Phi_n^{(1)}(y)$ is strictly increasing in $n$. At $y = 8$ and $n = 18$, FLINT-Arb certifies (Check~6 of \texttt{verify/verify\_zero\_float.py})
+Again the $j = 0$ term vanishes identically and every summand for $j \ge 1$ is strictly positive for $y > 0$, so $\Phi_n^{(1)}(y)$ is strictly increasing in $n$. At $y = 8$ and $n = 18$, FLINT-Arb certifies (Check~6 of \texttt{verify\_zero\_float.py})
 \[
-  \Phi_{18}^{(1)}(8) - \pi \in [0.116954181091 \pm 3.94 \times 10^{-13}] > 0.
+  \Phi_{18}^{(1)}(8) - \pi \in [0.116954181090607 \pm 3.20 \times 10^{-16}] > 0.
 \]
 Hence $\Phi_n^{(1)}(8) \ge \Phi_{18}^{(1)}(8) > \pi$ for every $n \ge 18$, and Lemma~\ref{lem:crossing} yields an open interval of $\lambda > 0$ producing right-half-plane zeros of $Q_n^{1,1}(x)$ (witnessed explicitly by $\lambda = 1/1200$ at $n = 18$, Certificate~4F).
 
@@ -634,11 +645,11 @@ Therefore $\Phi_n^{(\alpha,\beta)}(c^*(S+n)) > \pi$ holds whenever
 \[
   n \ge \frac{7\pi}{2\kappa(c^*)} + \frac{\arctan(\sqrt{2}/4) - \kappa(c^*)}{\kappa(c^*)}\,S.
 \]
-FLINT-Arb ball arithmetic (Check~6 of \texttt{verify/verify\_zero\_float.py}) certifies the exact constants
+FLINT-Arb ball arithmetic at 60-digit working precision (Check~6 of \texttt{verify\_zero\_float.py}; printed to 15 significant digits) certifies the exact constants
 \begin{align*}
   \kappa(c^*) &\in [0.275642799216265 \pm 4.04 \times 10^{-16}], \\
-  \frac{7\pi}{2\kappa(c^*)} &\in [39.8906640000 \pm 3.19 \times 10^{-11}] < 40, \\
-  \frac{\arctan(\sqrt{2}/4) - \kappa(c^*)}{\kappa(c^*)} &\in [0.232888761906 \pm 2.77 \times 10^{-13}] < \frac{1}{4}.
+  \frac{7\pi}{2\kappa(c^*)} &\in [39.8906640000318 \pm 1.58 \times 10^{-14}] < 40, \\
+  \frac{\arctan(\sqrt{2}/4) - \kappa(c^*)}{\kappa(c^*)} &\in [0.232888761906277 \pm 6.17 \times 10^{-17}] < \frac{1}{4}.
 \end{align*}
 Hence every integer $n \ge 40 + \lceil(\alpha+\beta)/4\rceil$ satisfies $\Phi_n^{(\alpha,\beta)}(c^*(S+n)) > \pi$, and Lemma~\ref{lem:crossing} produces an open interval of $\lambda > 0$ for which $Q_n^{\alpha,\beta}(x)$ has a conjugate pair of roots strictly in $\{\RePart(z) > 0\}$.
 \end{proof}
@@ -666,25 +677,27 @@ Cert. & Polynomial & Family & $\lambda$ & Neg.\ Routh row & Unstable root pair (
 
 \section{Computational Verification and Lean~4 Formalization Scope}
 
-Every finite algebraic identity, Routh-Hurwitz certificate, and numerical phase threshold invoked in the proofs above is independently verified by a four-layer open-source verification suite (MIT license, GitHub Actions CI):
+Every finite algebraic identity, Routh-Hurwitz certificate, and numerical phase threshold invoked in the proofs above is independently verified by a five-layer open-source verification suite (MIT license, GitHub Actions CI):
 \begin{enumerate}[leftmargin=2em]
-  \item \textbf{Zero-Float Exact-$\Q$ and FLINT-Arb Suite (\texttt{verify/verify\_zero\_float.py}):} Self-audited by Python AST inspection to contain zero floating-point literals, zero \texttt{float()} conversions, and zero floating-point library imports (AST triple $(0,0,0)$). Executes Checks~1 to~6: exact bivariate verification of the Master Identity~\eqref{eq:master} for all $25$ pairs $(n,r)$ with $2 \le n \le 10$; exact verification of the closed-form moment integral~\eqref{eq:Suv-closed} for $36$ pairs $0 \le u \le v \le 7$ and trivariate positivity $T_{n,r} \in \alpha\beta\Z_{\ge 0}[x,\alpha,\beta]$ for $2 \le n \le 10$; exact integer expansion of the $n=5$ factorization and the $278$-term positive quartic Routh-Hurwitz determinants for $n = 6$ ($\min = 59\,400$) and $n = 7$ ($\min = 28\,812$); exact-$\Q$ Routh arrays for Certificates~4A through~4F; and 60-digit FLINT-Arb ball-arithmetic certification of $\Phi_{16}^{(0)}(6) > \pi$, $\Phi_{18}^{(1)}(8) > \pi$, $\frac{7\pi}{2\kappa(c^*)} < 40$, and $\frac{\arctan(\sqrt{2}/4)-\kappa(c^*)}{\kappa(c^*)} < \frac{1}{4}$.
+  \item \textbf{Zero-Float Exact-$\Q$ and FLINT-Arb Suite (\texttt{verify/verify\_zero\_float.py}):} Self-audited by Python AST inspection to contain zero floating-point literals, zero \texttt{float()} conversions, and zero floating-point library imports (AST triple $(0,0,0)$). Executes Checks~1 to~6: exact bivariate verification of the Master Identity~\eqref{eq:master} for all $25$ pairs $(n,r)$ with $2 \le n \le 10$; exact verification of the closed-form moment integral~\eqref{eq:Suv-closed} for $36$ pairs $0 \le u \le v \le 7$ and trivariate positivity $T_{n,r} \in \alpha\beta\Z_{\ge 0}[x,\alpha,\beta]$ for $2 \le n \le 10$; exact integer expansion of the $n=5$ factorization, positivity of every $\widetilde{T}_{7,r}(x,\alpha,\beta)$, the $278$-term positive quartic Routh-Hurwitz determinants (including all pure $d_r^3$ blocks) for $n \in \{6,7\}$, and the $10$-term positive quartic determinants for $P_6^2$ and $\widetilde{P}_7^2$; regular exact-$\Q$ Routh arrays for Certificates~4A through~4F; and 60-digit FLINT-Arb ball-arithmetic certification of $\Phi_{16}^{(0)}(6) > \pi$, $\Phi_{18}^{(1)}(8) > \pi$, $\frac{7\pi}{2\kappa(c^*)} < 40$, and $\frac{\arctan(\sqrt{2}/4)-\kappa(c^*)}{\kappa(c^*)} < \frac{1}{4}$.
   \item \textbf{50-Digit \texttt{mpmath} Cross-Check (\texttt{verify/hp\_check.py}):} Independently computes all roots of Certificates~4A through~4F to 55-digit precision (confirming relative residuals $< 10^{-40}$), verifies $\kappa(c^*)$ by numerical quadrature against $\arctan(\sqrt{2}/5)$ to $10^{-45}$, and stress-tests Generalized Majorization on $40$ random strictly log-concave sequences.
   \item \textbf{Adversarial \texttt{pytest -W error} Suite (\texttt{tests/test\_all.py}):} Runs both suites plus five adversarial controls confirming that non-log-concave sequences produce negative Maclaurin coefficients, geometric sequences produce identically zero polynomials, $\PF_\infty$ binomial sequences remain Hurwitz stable at $n \in \{16,18\}$, the Routh detector separates known stable and unstable test polynomials, and $x_0 = -(\alpha+\beta+n-1)/2$ is an exact root for odd $n \in \{3,5,7,9\}$.
-  \item \textbf{Pure \texttt{Init}-Only Lean~4.36.0 Formalization (\texttt{lean/KarpRisingFactorial.lean}):} Built with warnings treated as errors (\texttt{-DwarningAsError=true}), zero external dependencies (no Mathlib), zero \texttt{sorry}, \texttt{admit}, or \texttt{native\_decide}, and axioms audited by \texttt{AuditAxioms.lean} to lie strictly in $\{\texttt{propext}, \texttt{Quot.sound}\}$ (zero \texttt{Classical.choice}). Table~\ref{tab:lean} states the exact one-to-one formalization scope.
+  \item \textbf{Pure \texttt{Init}-Only Lean~4.36.0 Formalization (\texttt{lean/KarpRisingFactorial.lean}):} Built with warnings treated as errors (\texttt{-DwarningAsError=true}), zero external dependencies (no Mathlib), zero \texttt{sorry}, \texttt{admit}, or \texttt{native\_decide}, and axioms audited by \texttt{AuditAxioms.lean} to lie strictly in $\{\texttt{propext}, \texttt{Quot.sound}\}$ (zero \texttt{Classical.choice}). Table~\ref{tab:lean} lists all $19$ audited declarations and their exact scope.
+  \item \textbf{Typeset Manuscript and Reproducible CI (\texttt{paper/main.tex}, CI workflow):} Self-contained LaTeX manuscript compiled with zero warnings, zero overfull or underfull boxes, and GitHub Actions CI (\texttt{.github/workflows/ci.yml}) verifying Layers~1 to~4 on every commit.
 \end{enumerate}
 
 \begin{table}[htbp]
 \centering
-\caption{Exact one-to-one formalization scope of \texttt{lean/KarpRisingFactorial.lean} (Lean~4.36.0, pure \texttt{Init}, axioms $\subseteq \{\texttt{propext}, \texttt{Quot.sound}\}$).}
+\caption{Complete inventory of all $19$ audited declarations in \texttt{lean/KarpRisingFactorial.lean} (Lean~4.36.0, pure \texttt{Init}, axioms $\subseteq \{\texttt{propext}, \texttt{Quot.sound}\}$). Integer-valued lemmas formalize the discrete algebraic cores of the corresponding results.}
 \label{tab:lean}
 \footnotesize
 \begin{tabular}{@{}lll@{}}
 \toprule
-Lean Theorem & General Scope & Role in Paper \\
+Lean Theorem ($19$ audited declarations) & Scope & Role in Paper \\
 \midrule
-\texttt{poch\_telescoping}, \texttt{poch\_diff\_nonneg} & All $A,B,p \in \Z$, $d,q \in \N$ & Eq.~\eqref{eq:poch-tele} in Thm.~\ref{thm:master} \\
-\texttt{log\_concave\_pair\_mono} & All $n,r \in \N$, positive LC $f$ & Lemma~\ref{lem:abel}(i) \\
+\texttt{poch\_succ\_left}, \texttt{poch\_add}, \texttt{poch\_nonneg} & All $x \in \Z$, $a,b,k \in \N$ & Pochhammer foundations \\
+\texttt{poch\_telescoping}, \texttt{poch\_diff\_nonneg} & All $A,B,p \in \Z$, $d,q \in \N$ & Eq.~\eqref{eq:poch-tele} (discrete core) \\
+\texttt{log\_concave\_ratio\_mono}, \texttt{log\_concave\_pair\_mono} & All $n,r \in \N$, positive LC $f$ & Lemma~\ref{lem:abel}(i) \\
 \texttt{abel\_summation\_tail}, \texttt{abel\_nonneg\_from\_tail} & All $m \in \N$, $g,W : \N \to \Z$ & Lemma~\ref{lem:abel}(ii) \\
 \texttt{poch\_reflection\_odd} & All odd $n = 2m+1$, $k \le n$ & Lemma~\ref{lem:odd-root} / Thm.~\ref{thm:small-n}(a) \\
 \texttt{forward\_diff\_second\_alpha1\_beta1} & All $n \ge 2$, $x \in \Z$ & Eqs.~\eqref{eq:Q11-pencil}, \eqref{eq:P2-pencil} \\
@@ -692,22 +705,22 @@ Lean Theorem & General Scope & Role in Paper \\
 \texttt{quad\_seq\_strict\_log\_concave\_boundary} & All $n \ge 3$, $p,q > 0$ & Prop.~\ref{prop:pencils}(a) boundary \\
 \texttt{ramp\_seq\_strict\_log\_concave\_interior} & All $n \ge 4$, $2 \le k \le n-2$ & Prop.~\ref{prop:pencils}(b) interior \\
 \texttt{ramp\_seq\_strict\_log\_concave\_boundary} & All $0 < p < 3q$ & Prop.~\ref{prop:pencils}(b) boundary \\
-\texttt{forward\_diff\_modulus\_strict} & All $u,v,a \in \Z$, $a, 2u+a > 0$ & Lemma~\ref{lem:fd-shift} \\
+\texttt{forward\_diff\_modulus\_strict} & All $u,v,a \in \Z$, $a, 2u+a > 0$ & Lemma~\ref{lem:fd-shift} (integer core) \\
 \texttt{phase\_summand\_pos\_P2}, \texttt{phase\_summand\_pos\_Q11} & All $j \ge 1$ & Monotonicity of~\eqref{eq:Phi0}, \eqref{eq:Phi1} \\
-\texttt{T52\_exact\_factorization} & All $x,a,b \in \Z$ & Theorem~\ref{thm:small-n}(b) ($n=5$) \\
+\texttt{T52\_exact\_factorization} & All $x,a,b \in \Z$ & Theorem~\ref{thm:small-n}(b) ($T_{5,2}$) \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 \begin{remark}[Scope Boundary]
-The continuous complex-analytic arguments (Lemma~\ref{lem:crossing} and the integral test in Theorem~\ref{thm:refute-conj2}(c)), the formal power series differentiation in Lemma~\ref{lem:poch-diff}, and the finite polynomial expansions for $n \in \{6,7\}$ and Certificates~4A to~4F are proved mathematically in Sections~2 to~4 and verified in exact $\Q$ and FLINT-Arb arithmetic in \texttt{verify/verify\_zero\_float.py}, rather than formalized inside the \texttt{Init}-only Lean module.
+The continuous complex-analytic arguments (Lemma~\ref{lem:crossing}, the complex modulus inequality in Lemma~\ref{lem:fd-shift}, and the integral test in Theorem~\ref{thm:refute-conj2}(c)), the formal power series differentiation in Lemma~\ref{lem:poch-diff}, and the finite polynomial expansions for $n \in \{5,6,7\}$ and Certificates~4A to~4F are proved mathematically in Sections~2 to~4 and verified in exact $\Q$ and FLINT-Arb arithmetic in \texttt{verify\_zero\_float.py}, whereas the \texttt{Init}-only Lean module formalizes the $19$ general-parameter discrete algebraic lemmas listed in Table~\ref{tab:lean}.
 \end{remark}
 
 \section{Concluding Remarks and Open Problems}
 
 Our results completely settle Karp's Conjectures~1 and~2 and the $r = 2$ case of Conjecture~5, while opening three sharp follow-up questions:
 \begin{enumerate}[leftmargin=2em]
-  \item \textbf{Exact onset degree of Hurwitz instability:} By Theorem~\ref{thm:small-n}(b) and Theorem~\ref{thm:refute-conj2}(a), the minimal degree $n_*$ at which Conjecture~2 fails for some $(\alpha,\beta) \in (0,\infty)^2$ and some strictly log-concave sequence satisfies $8 \le n_* \le 12$ (and similarly $8 \le n_*^{(1,1)} \le 17$ for $\alpha = \beta = 1$, and $8 \le n_*^{\mathrm{P}} \le 15$ for $P_n^2(x)$). Determining the exact sharp thresholds $n_*$, $n_*^{(1,1)}$, and $n_*^{\mathrm{P}}$ remains open.
+  \item \textbf{Exact onset degree of Hurwitz instability:} By Theorems~\ref{thm:small-n}, \ref{thm:refute-conj2}, and~\ref{thm:refute-conj5}, the minimal degrees at which Hurwitz stability fails for strictly log-concave sequences satisfy $8 \le n_* \le 12$ (over all $(\alpha,\beta) \in (0,\infty)^2$), $8 \le n_*^{(1,1)} \le 17$ (at $\alpha = \beta = 1$), and $8 \le n_*^{\mathrm{P}} \le 15$ (for $P_n^2(x)$). Determining these exact onset degrees, as well as tightening the explicit non-asymptotic threshold $n \ge 40 + \lceil(\alpha+\beta)/4\rceil$ (which gives $41$ at $\alpha = \beta = 1$ compared to the actual onset $17$ for the linear-ramp family and $18$ for the two-Pochhammer family), remains open.
   \item \textbf{Maximal negative shift in Conjecture~1:} Karp~\cite[Theorem~1]{Karp12} established positivity of $Q_n^{1,1}(x - 1)$, whereas Theorem~\ref{thm:conj1} proves positivity of $Q_n^{\alpha,\beta}(x)$ for all $\alpha,\beta > 0$. Exact computations up to $n = 9$ suggest that $T_{n,r}(x - \gamma, \alpha, \beta)$ retains non-negative Maclaurin coefficients in $x$ for $\gamma = \min(\alpha,\beta,1)$ (whereas $\gamma = 2$ already fails at $n = 4, r = 2$ for $\alpha = \beta = 2$). Proving this shifted positivity for all $n \ge 2$ and $\alpha,\beta > 0$ would unify Karp's 2012 Theorem~1 and Theorem~\ref{thm:conj1} into a single optimal shift theorem.
   \item \textbf{Higher-order Toeplitz determinants ($r \ge 3$):} Karp's Conjectures~4, 5, and~6 for $P_n^r(x)$ with $r \ge 3$ remain open. Since Theorem~\ref{thm:refute-conj5} refutes Conjecture~5 at $r = 2$, it is natural to expect that Hurwitz stability of $P_n^r(x)$ also fails for $\PF_r$ sequences at sufficiently large $n$ for every $r \ge 3$, while coefficient positivity (Conjecture~4) and real-rootedness for $\PF_\infty$ sequences (Conjecture~6) remain compelling targets.
 \end{enumerate}

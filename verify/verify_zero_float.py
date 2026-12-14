@@ -437,7 +437,7 @@ def check_4_small_n_hurwitz():
             row[tuple(e5)] = v
         return by_x
 
-    def verify_quartic_D3(list_of_3_polys, label, expected_terms, expected_min):
+    def verify_quartic_D3(list_of_3_polys, label, expected_terms, expected_min, expected_pure_mins):
         c = [poly_zero() for _ in range(5)]
         for idx, p3 in enumerate(list_of_3_polys):
             by_x = lift_x_coeffs(p3, idx)
@@ -451,16 +451,67 @@ def check_4_small_n_hurwitz():
         min_c = min(D3.values())
         assert n_terms == expected_terms, f"{label}: expected {expected_terms} terms, got {n_terms}"
         assert min_c == expected_min and min_c > 0, f"{label}: expected min {expected_min}, got {min_c}"
+        # Verify every pure d_r^3 block is non-empty and strictly positive in (a, b)
+        for r_idx, exp_pmin in enumerate(expected_pure_mins):
+            pure_vals = [v for e, v in D3.items() if e[r_idx] == 3 and e[0] + e[1] + e[2] == 3]
+            assert len(pure_vals) >= 26, f"{label}: pure d_{r_idx+1}^3 block too small"
+            assert min(pure_vals) == exp_pmin and min(pure_vals) > 0, (
+                f"{label}: pure d_{r_idx+1}^3 min {min(pure_vals)} != {exp_pmin}"
+            )
         return n_terms, min_c
 
     T6 = [T_nr_div_ab(6, r) for r in [1, 2, 3]]
-    nt6, mc6 = verify_quartic_D3(T6, "n=6", 278, 59400)
+    nt6, mc6 = verify_quartic_D3(T6, "n=6", 278, 59400, [59400, 567000, 432000])
 
     shift7 = poly_add(poly_add(a, b), poly_const(6, 3))
     T7_red = [poly_div_exact_monic_in_x(T_nr_div_ab(7, r), shift7, 3) for r in [1, 2, 3]]
-    nt7, mc7 = verify_quartic_D3(T7_red, "n=7", 278, 28812)
+    # Explicitly certify positivity of every coefficient of T~_{7,r}(x, a, b) across all x degrees 0..4
+    for r_idx, q7 in enumerate(T7_red, 1):
+        assert {e[0] for e in q7} == {0, 1, 2, 3, 4}, f"T~_{{7,{r_idx}}} missing x degrees"
+        assert min(q7.values()) > 0, f"T~_{{7,{r_idx}}} has non-positive coefficient"
+    nt7, mc7 = verify_quartic_D3(T7_red, "n=7", 278, 28812, [28812, 740880, 2315250])
 
-    print(f"[PASS] Check 4: Small-n Hurwitz stability certified: n=5 exact factorization; n=6 D3 ({nt6} terms, min={mc6}); n=7 exact factorization + D3 ({nt7} terms, min={mc7})")
+    # Also certify P_6^2(x) = Q_6^{1,1}(x-1) and P~_7^2(x) = Q~_7^{1,1}(x-1) for strictly LC (d1>0, d2,d3>=0)
+    def eval_ab1_shift_minus1(p3):
+        """Evaluate p3(x - 1, 1, 1) as univariate int polynomial dict deg -> int."""
+        out = {}
+        for (ix, _, _), v in p3.items():
+            # v * (x - 1)^ix
+            for j in range(ix + 1):
+                sign = -1 if ((ix - j) & 1) else 1
+                out[j] = out.get(j, 0) + v * sign * binom(ix, j)
+        return {d: val for d, val in out.items() if val != 0}
+
+    def verify_P2_quartic(poly_list, label, expected_min, expected_d1_cube):
+        c = [poly_zero() for _ in range(5)]
+        for idx, p3 in enumerate(poly_list):
+            u = eval_ab1_shift_minus1(p3)
+            # Every coefficient of T(x-1,1,1) is >= 0, and for r=1 (idx=0) all degrees 0..4 are > 0!
+            assert all(val > 0 for val in u.values()), f"{label} r={idx+1} has negative coeff in x"
+            if idx == 0:
+                assert set(u.keys()) == {0, 1, 2, 3, 4}, f"{label} r=1 missing x degree"
+            for deg, val in u.items():
+                e3 = [0, 0, 0]
+                e3[idx] = 1
+                c[deg] = poly_add(c[deg], {tuple(e3): val})
+        D3 = poly_sub(
+            poly_sub(poly_mul(poly_mul(c[3], c[2]), c[1]), poly_mul(c[4], poly_mul(c[1], c[1]))),
+            poly_mul(poly_mul(c[3], c[3]), c[0]),
+        )
+        assert len(D3) == 10, f"{label}: expected 10 cubic monomials, got {len(D3)}"
+        assert min(D3.values()) == expected_min and min(D3.values()) > 0
+        assert D3[(3, 0, 0)] == expected_d1_cube
+        return D3[(3, 0, 0)], min(D3.values())
+
+    p6_d1, p6_min = verify_P2_quartic(T6, "P_6^2", 7776000, 340200000)
+    p7_d1, p7_min = verify_P2_quartic(T7_red, "P~_7^2", 41674500, 315059220)
+
+    print(
+        f"[PASS] Check 4: Small-n Hurwitz stability certified: n=5 exact factorization; "
+        f"n=6 D3 ({nt6} terms, min={mc6}, pure d_r^3 > 0); "
+        f"n=7 T~_7r > 0 + D3 ({nt7} terms, min={mc7}, pure d_r^3 > 0); "
+        f"P_6^2 D3 (min={p6_min}, d1^3={p6_d1}); P~_7^2 D3 (min={p7_min}, d1^3={p7_d1})"
+    )
 
 
 # ---------------------------------------------------------------------------
@@ -527,9 +578,13 @@ def check_5_exact_Q_counterexamples():
             univ_add_scaled_Q(expected, p_b, scale_nn1 * lam)
             assert poly == expected, f"{label}: two-Pochhammer closed-form identity mismatch!"
         fcol = routh_first_column_exact(coeffs)
+        assert len(fcol) == n - 1, f"{label}: Routh array terminated early (zero pivot!)"
+        assert all(v != 0 for v in fcol), f"{label}: zero pivot in Routh first column!"
         neg_indices = [i for i, v in enumerate(fcol) if v < 0]
         assert len(neg_indices) >= 1, f"{label}: Routh column had no negative entry!"
-        print(f"  [CERT] {label}: deg={n - 2}, all coeffs > 0, Routh neg at row(s) {neg_indices}")
+        first_neg = neg_indices[0]
+        assert all(v > 0 for v in fcol[:first_neg]), f"{label}: non-positive entry before first negative row!"
+        print(f"  [CERT] {label}: deg={n - 2}, all coeffs > 0, regular Routh (all pivots != 0), neg at row(s) {neg_indices}")
     print("[PASS] Check 5: All 6 exact-Q strictly log-concave Hurwitz counterexamples certified")
 
 
@@ -569,11 +624,11 @@ def check_6_flint_arb_thresholds():
     assert flint.arb(40) - n0_exact > 0, f"n0 bound failed: {n0_exact}"
     assert flint.arb(1) / flint.arb(4) - slope_exact > 0, f"slope bound failed: {slope_exact}"
 
-    print(f"  [ARB] Phi_16^(0)(6) - pi   = {diff16.str(12)} > 0")
-    print(f"  [ARB] Phi_18^(1)(8) - pi   = {diff18.str(12)} > 0")
+    print(f"  [ARB] Phi_16^(0)(6) - pi   = {diff16.str(15)} > 0")
+    print(f"  [ARB] Phi_18^(1)(8) - pi   = {diff18.str(15)} > 0")
     print(f"  [ARB] kappa(c*)            = {kappa_star.str(15)}")
-    print(f"  [ARB] 7*pi/(2*kappa(c*))   = {n0_exact.str(12)} < 40")
-    print(f"  [ARB] S-slope / kappa(c*)  = {slope_exact.str(12)} < 1/4")
+    print(f"  [ARB] 7*pi/(2*kappa(c*))   = {n0_exact.str(15)} < 40")
+    print(f"  [ARB] S-slope / kappa(c*)  = {slope_exact.str(15)} < 1/4")
     print("[PASS] Check 6: FLINT-Arb certified phase thresholds all strictly positive")
 
 
